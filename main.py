@@ -16,7 +16,7 @@ def main() -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(LINE + "\n", encoding="utf-8")
         except OSError:
-            if str(target) == "entry.txt":
+            if str(target).startswith("/output"):
                 raise
     print(LINE)
 
